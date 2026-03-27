@@ -5,7 +5,7 @@ public class AddressBookMain {
         Scanner sc = new Scanner(System.in);
 
         System.out.println("Welcome to Address Book Program");
-        System.out.println("UC2: Add a new contact to address book");
+        System.out.println("UC3: Edit existing contact by name");
 
         AddressBook addressBook = new AddressBook("default");
 
@@ -28,10 +28,47 @@ public class AddressBookMain {
         String email = sc.nextLine().trim();
 
         Contact contact = new Contact(firstName, lastName, address, city, state, zip, phone, email);
-        if (addressBook.addContact(contact)) {
-            System.out.println("Contact added successfully.");
-        } else {
-            System.out.println("Contact already exists.");
+        addressBook.addContact(contact);
+
+        System.out.println("Contact added successfully.");
+        addressBook.displayAllContacts();
+
+        System.out.print("Do you want to edit this contact? (y/n): ");
+        String edit = sc.nextLine().trim();
+        if (edit.equalsIgnoreCase("y")) {
+            System.out.print("Enter first name of contact to edit: ");
+            String editFirst = sc.nextLine().trim();
+            System.out.print("Enter last name of contact to edit: ");
+            String editLast = sc.nextLine().trim();
+
+            var existing = addressBook.findContact(editFirst, editLast);
+            if (existing.isPresent()) {
+                Contact c = existing.get();
+
+                System.out.println("Leave blank to keep existing value.");
+                System.out.print("Address [" + c.getAddress() + "]: ");
+                String newAddress = sc.nextLine().trim();
+                if (!newAddress.isEmpty()) c.setAddress(newAddress);
+                System.out.print("City [" + c.getCity() + "]: ");
+                String newCity = sc.nextLine().trim();
+                if (!newCity.isEmpty()) c.setCity(newCity);
+                System.out.print("State [" + c.getState() + "]: ");
+                String newState = sc.nextLine().trim();
+                if (!newState.isEmpty()) c.setState(newState);
+                System.out.print("Zip [" + c.getZip() + "]: ");
+                String newZip = sc.nextLine().trim();
+                if (!newZip.isEmpty()) c.setZip(newZip);
+                System.out.print("Phone [" + c.getPhone() + "]: ");
+                String newPhone = sc.nextLine().trim();
+                if (!newPhone.isEmpty()) c.setPhone(newPhone);
+                System.out.print("Email [" + c.getEmail() + "]: ");
+                String newEmail = sc.nextLine().trim();
+                if (!newEmail.isEmpty()) c.setEmail(newEmail);
+
+                System.out.println("Contact updated.");
+            } else {
+                System.out.println("Contact not found.");
+            }
         }
 
         addressBook.displayAllContacts();
