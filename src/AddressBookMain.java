@@ -5,8 +5,11 @@ public class AddressBookMain {
         Scanner sc = new Scanner(System.in);
 
         System.out.println("Welcome to Address Book Program");
-        System.out.println("UC1: Create a contact record");
+        System.out.println("UC2: Add a new contact to address book");
 
+        AddressBook addressBook = new AddressBook("default");
+
+        System.out.println("Enter contact details:");
         System.out.print("First name: ");
         String firstName = sc.nextLine().trim();
         System.out.print("Last name: ");
@@ -25,7 +28,13 @@ public class AddressBookMain {
         String email = sc.nextLine().trim();
 
         Contact contact = new Contact(firstName, lastName, address, city, state, zip, phone, email);
-        System.out.println("Contact created: " + contact);
+        if (addressBook.addContact(contact)) {
+            System.out.println("Contact added successfully.");
+        } else {
+            System.out.println("Contact already exists.");
+        }
+
+        addressBook.displayAllContacts();
 
         sc.close();
     }
