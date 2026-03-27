@@ -5,7 +5,7 @@ public class AddressBookMain {
         Scanner sc = new Scanner(System.in);
 
         System.out.println("Welcome to Address Book Program");
-        System.out.println("UC3: Edit existing contact by name");
+        System.out.println("UC4: Delete contact by name");
 
         AddressBook addressBook = new AddressBook("default");
 
@@ -68,6 +68,23 @@ public class AddressBookMain {
                 System.out.println("Contact updated.");
             } else {
                 System.out.println("Contact not found.");
+            }
+        }
+
+        addressBook.displayAllContacts();
+
+        System.out.print("Do you want to delete a contact? (y/n): ");
+        String delete = sc.nextLine().trim();
+        if (delete.equalsIgnoreCase("y")) {
+            System.out.print("Enter first name to delete: ");
+            String deleteFirst = sc.nextLine().trim();
+            System.out.print("Enter last name to delete: ");
+            String deleteLast = sc.nextLine().trim();
+
+            if (addressBook.deleteContact(deleteFirst, deleteLast)) {
+                System.out.println("Contact deleted successfully.");
+            } else {
+                System.out.println("Contact not found for deletion.");
             }
         }
 
